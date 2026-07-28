@@ -4,7 +4,7 @@
 
 > 面向**成人二语习得(SLA)**设计:间隔重复记词、主动回忆、可理解输入 i+1、影子跟读,把"读网页"变成"学语言"。
 
-[![爱发电](https://img.shields.io/badge/%E7%88%B1%E5%8F%91%E7%94%B5-%E8%AF%B7%E4%BD%9C%E8%80%85%E5%96%9D%E6%9D%AF%E5%92%96%E5%95%A1-946ce6)](https://afdian.com/a/YOUR_AFDIAN_ID)
+[![爱发电](https://img.shields.io/badge/%E7%88%B1%E5%8F%91%E7%94%B5-%E8%AF%B7%E4%BD%9C%E8%80%85%E5%96%9D%E6%9D%AF%E5%92%96%E5%95%A1-946ce6)](https://afdian.com/u/bae7a2ea8ac011f1bfaa5254001e7c00)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 ## 成人学习法(核心)
@@ -88,7 +88,7 @@
 
 如果它帮到了你的雅思备考或论文阅读,可以请作者喝杯咖啡:
 
-- **爱发电**:[afdian.com/a/YOUR_AFDIAN_ID](https://afdian.com/a/YOUR_AFDIAN_ID)
+- **爱发电**:[爱发电主页](https://afdian.com/u/bae7a2ea8ac011f1bfaa5254001e7c00)
 - 或者给仓库点个 ⭐ Star——这对开源项目同样是真金白银的支持
 
 有问题或建议欢迎提 [Issue](https://github.com/hjhkjhjkg/bilingual-translate-ext/issues)。
