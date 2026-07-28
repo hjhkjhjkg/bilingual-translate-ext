@@ -46,6 +46,15 @@
     #btnReset { background: #eceff1; color: #37474f; }
     #btnReset:hover { background: #cfd8dc; }
     #status { margin-top: 8px; color: #78909c; min-height: 16px; text-align: center; }
+    #donate {
+      display: block;
+      text-align: center;
+      margin-top: 10px;
+      font-size: 11px;
+      color: #b0bec5;
+      text-decoration: none;
+    }
+    #donate:hover { color: #946ce6; text-decoration: underline; }
     @media (prefers-color-scheme: dark) {
       body { background: #22262b; color: #d7dde3; }
       .tiers, details.row, pre { background: #2e343a !important; }
@@ -157,6 +166,7 @@
   <button id="btnDiag" style="background:#eceff1;color:#37474f;margin-top:8px;">🩺 诊断当前页面</button>
   <div id="status"></div>
   <pre id="diagOut" style="display:none;white-space:pre-wrap;background:#f5f7f8;border-radius:6px;padding:8px;font-size:11px;max-height:180px;overflow:auto;"></pre>
+  <a id="donate" href="https://afdian.com/u/bae7a2ea8ac011f1bfaa5254001e7c00" target="_blank" rel="noopener">☕ 觉得好用?爱发电请作者喝杯咖啡</a>
 
   <script src="popup.js"></script>
 </body>
