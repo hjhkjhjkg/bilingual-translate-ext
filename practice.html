@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>口语·听力练习</title>
+  <link rel="stylesheet" href="practice.css" />
+</head>
+<body>
+  <header>
+    <h1>口语 · 听力练习</h1>
+    <div id="source" class="source"></div>
+    <nav class="tabs">
+      <button class="tab active" data-tab="listening">🎧 听力听写</button>
+      <button class="tab" data-tab="speaking">🎤 口语跟读</button>
+      <button class="tab" data-tab="vocab">📚 页面生词</button>
+      <button class="tab" data-tab="backtrans">✍️ 回译</button>
+      <button class="tab" data-tab="review">🔁 生词复习 <span id="dueBadge" class="due-badge hidden"></span></button>
+      <button class="tab" data-tab="part2">🎯 雅思P2</button>
+      <button class="tab" data-tab="stats">📊 统计</button>
+    </nav>
+    <div class="speed-row">
+      语速
+      <input type="range" id="rate" min="0.5" max="1.3" step="0.05" value="0.9" />
+      <span id="rateVal">0.9x</span>
+      <span style="margin-left:16px">声音</span>
+      <select id="voice">
+        <optgroup label="稳定(推荐)">
+          <option value="g:en-US">Google 美音(稳定,推荐)</option>
+          <option value="g:en-GB">Google 英音(稳定)</option>
+        </optgroup>
+        <optgroup label="神经语音(更自然,需网络;失败自动回退)">
+          <option value="en-US-AriaNeural">Aria(女 · 自然生动)</option>
+          <option value="en-US-AvaMultilingualNeural">Ava(女 · 最自然)</option>
+          <option value="en-US-AndrewMultilingualNeural">Andrew(男 · 最自然)</option>
+          <option value="en-US-GuyNeural">Guy(男 · 新闻感)</option>
+          <option value="en-GB-SoniaNeural">Sonia(英音 · 女)</option>
+          <option value="en-GB-RyanNeural">Ryan(英音 · 男)</option>
+        </optgroup>
+        <option value="local">本地浏览器语音(离线)</option>
+      </select>
+      <label class="subtitle-toggle"><input type="checkbox" id="subtitleToggle" checked /> 实时字幕</label>
+    </div>
+  </header>
+
+  <!-- 听力听写 -->
+  <section id="panel-listening" class="panel active">
+    <div class="progress" id="lsProgress"></div>
+    <div class="card">
+      <div class="btn-row" style="align-items:center;">
+        <button id="lsPlay" class="primary big">▶ 播放句子</button>
+        <button id="lsReplay">🔁 重听</button>
+        <label class="mode-toggle"><input type="radio" name="lsMode" value="dictation" checked /> 整句听写</label>
+        <label class="mode-toggle"><input type="radio" name="lsMode" value="cloze" /> 填空模式(雅思)</label>
+      </div>
+      <textarea id="lsInput" rows="3" placeholder="听到什么就写什么,写完点「批改」…"></textarea>
+      <div id="lsClozeArea" class="cloze-area hidden"></div>
+      <p class="hint">提示:开着「实时字幕」会显示正在朗读的词;想认真自测听写,先把右上角字幕关掉。</p>
+      <div class="btn-row">
+        <button id="lsCheck" class="primary">批改</button>
+        <button id="lsShow">显示原文</button>
+      </div>
+      <div id="lsResult" class="result"></div>
+      <div id="lsAnswer" class="answer hidden"></div>
+      <div id="lsTrans" class="trans"></div>
+    </div>
+    <div class="btn-row nav-row">
+      <button id="lsPrev">← 上一句</button>
+      <button id="lsNext" class="primary">下一句 →</button>
+    </div>
+  </section>
+
+  <!-- 口语跟读 -->
+  <section id="panel-speaking" class="panel">
+    <div class="progress" id="spProgress"></div>
+    <div class="card">
+      <div id="spSentence" class="sentence"></div>
+      <div id="spTrans" class="trans"></div>
+      <div class="btn-row">
+        <button id="spDemo">🔊 示范朗读</button>
+        <button id="spRecord" class="primary big">🎤 跟读打分</button>
+        <button id="spShadow">🌊 影子跟读</button>
+      </div>
+      <p class="hint">影子跟读:自动逐句播放,每句后留出空白时间让你出声复述,是同传训练法,对听力和口语肌肉记忆最有效。</p>
+      <div id="spStatus" class="status"></div>
+      <div id="spResult" class="result"></div>
+    </div>
+    <div class="btn-row nav-row">
+      <button id="spPrev">← 上一句</button>
+      <button id="spNext" class="primary">下一句 →</button>
+    </div>
+  </section>
+
+  <!-- 页面生词 -->
+  <section id="panel-vocab" class="panel">
+    <p class="hint">按难度排列的本页生词,点 🔊 听发音,点单词看释义,点 ⭐ 加入生词本。</p>
+    <div id="vocabList" class="vocab-list"></div>
+  </section>
+
+  <!-- 回译:看中文写英文(输出假说,雅思写作训练) -->
+  <section id="panel-backtrans" class="panel">
+    <div class="progress" id="btProgress"></div>
+    <div class="card">
+      <div class="rv-label">读中文,凭记忆写出英文原句(主动产出训练,直击雅思写作):</div>
+      <div id="btChinese" class="sentence"></div>
+      <textarea id="btInput" rows="3" placeholder="写出英文…(Ctrl+Enter 批改)"></textarea>
+      <div class="btn-row">
+        <button id="btCheck" class="primary">批改</button>
+        <button id="btAi">🤖 AI 点评</button>
+        <button id="btShow">显示原句</button>
+        <button id="btSpeakBtn">🔊 听原句</button>
+      </div>
+      <div id="btResult" class="result"></div>
+      <div id="btAnswer" class="answer hidden"></div>
+    </div>
+    <div class="btn-row nav-row">
+      <button id="btPrev">← 上一句</button>
+      <button id="btNext" class="primary">下一句 →</button>
+    </div>
+  </section>
+
+  <!-- 雅思口语 Part 2:抽题 → 1分钟准备 → 2分钟独白 → 流利度分析 -->
+  <section id="panel-part2" class="panel">
+    <div class="card">
+      <div id="p2Topic" class="sentence">点「🎲 抽题」开始</div>
+      <ul id="p2Points" class="p2-points"></ul>
+      <div class="btn-row">
+        <button id="p2Draw">🎲 抽题</button>
+        <button id="p2Prep">⏳ 准备 60 秒</button>
+        <button id="p2RecBtn" class="primary big">🎤 开始作答(2分钟)</button>
+        <button id="p2AiBtn">🤖 AI 考官点评</button>
+      </div>
+      <div id="p2Timer" class="status"></div>
+      <div id="p2Transcript" class="answer hidden"></div>
+      <div id="p2Metrics" class="result" style="white-space:pre-line;"></div>
+    </div>
+    <p class="hint">对标雅思口语 Part 2:1 分钟准备(可写提纲)+ 2 分钟独白。作答后给出语速(WPM)、填充词、词汇丰富度分析;配置 AI 后可让"考官"点评并估分。</p>
+  </section>
+
+  <!-- 学习统计 -->
+  <section id="panel-stats" class="panel">
+    <div id="statTiles" class="stat-tiles"></div>
+    <div class="card">
+      <div style="font-weight:600;margin-bottom:10px">生词本构成</div>
+      <div id="statBars"></div>
+    </div>
+  </section>
+
+  <!-- 生词复习(SRS 间隔重复) -->
+  <section id="panel-review" class="panel">
+    <div class="progress" id="rvStats"></div>
+    <div class="card" id="rvCard">
+      <div class="rv-label">看中文和例句,回忆英文单词:</div>
+      <div class="rv-meaning" id="rvMeaning"></div>
+      <div class="rv-cloze" id="rvCloze"></div>
+      <div id="rvBack" class="hidden">
+        <div class="rv-word-row">
+          <span class="rv-word" id="rvWord"></span>
+          <button id="rvSpeak" class="speak">🔊</button>
+        </div>
+        <div class="trans" id="rvContext"></div>
+        <div class="btn-row">
+          <button id="rvAiEx">🤖 AI 例句</button>
+        </div>
+        <div id="rvAiExOut" class="trans" style="white-space:pre-line;"></div>
+      </div>
+      <div class="btn-row" id="rvRevealRow">
+        <button id="rvReveal" class="primary big">显示答案</button>
+        <label class="mode-toggle"><input type="checkbox" id="rvSpellMode" /> ⌨️ 拼写模式</label>
+      </div>
+      <div class="btn-row hidden" id="rvSpellRow">
+        <input id="rvSpellInput" class="spell-input" placeholder="敲出这个单词,回车检查" autocomplete="off" />
+        <button id="rvSpellCheck" class="primary">检查</button>
+      </div>
+      <div class="btn-row hidden" id="rvGradeRow">
+        <button data-g="0" class="grade g0">忘记<small id="pv0"></small></button>
+        <button data-g="1" class="grade g1">模糊<small id="pv1"></small></button>
+        <button data-g="2" class="grade g2">记得<small id="pv2"></small></button>
+        <button data-g="3" class="grade g3">轻松<small id="pv3"></small></button>
+      </div>
+    </div>
+    <div id="rvEmpty" class="hint hidden"></div>
+    <div class="btn-row" style="margin-top:16px">
+      <button id="rvExportJson">⬇ 导出备份(JSON)</button>
+      <button id="rvExportCsv">⬇ 导出到 Anki(CSV)</button>
+      <button id="rvImport">⬆ 导入备份</button>
+      <input type="file" id="rvImportFile" accept=".json,application/json" hidden />
+    </div>
+    <details id="rvAllWrap">
+      <summary class="hint">全部生词</summary>
+      <div id="rvList" class="vocab-list"></div>
+    </details>
+    <details id="rvKnownWrap">
+      <summary class="hint">已标记"我认识"的词(点 ✕ 撤销)</summary>
+      <div id="rvKnownList" class="known-list"></div>
+    </details>
+  </section>
+
+  <!-- 实时字幕:只显示当前正在发音的词 -->
+  <div id="subtitleBar" class="subtitle-bar hidden"><span id="subtitleWord"></span></div>
+
+  <script src="subtitle.js"></script>
+  <script src="practice.js"></script>
+</body>
+</html>

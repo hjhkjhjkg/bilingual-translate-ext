@@ -1,0 +1,88 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #f4f6f8;
+  color: #263238;
+}
+
+.rd-header {
+  background: #fff;
+  border-bottom: 1px solid #e0e5e9;
+  padding: 16px 24px 12px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.rd-title-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.rd-header h1 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.rd-pick {
+  background: #1976d2;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.rd-pick:hover { background: #1565c0; }
+
+.rd-status {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #607d8b;
+}
+
+.rd-hint {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: #90a4ae;
+}
+
+.rd-article {
+  max-width: 760px;
+  margin: 24px auto 80px;
+  padding: 0 24px;
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.rd-article p {
+  margin: 0 0 14px;
+}
+
+.rd-pagemark {
+  text-align: center;
+  color: #b0bec5;
+  font-size: 12px;
+  margin: 26px 0 14px;
+  user-select: none;
+}
+
+.rd-empty {
+  text-align: center;
+  color: #90a4ae;
+  font-size: 15px;
+  padding: 80px 0;
+}
+
+/* ===== 暗色模式 ===== */
+@media (prefers-color-scheme: dark) {
+  body { background: #191c20; color: #d7dde3; }
+  .rd-header { background: #22262b; border-bottom-color: #2e343a; }
+  .rd-article { color: #d0d7dd; }
+  .rd-status { color: #90a4ae; }
+  .rd-hint, .rd-pagemark, .rd-empty { color: #607d8b; }
+}

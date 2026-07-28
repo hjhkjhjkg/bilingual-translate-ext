@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    body {
+      width: 280px;
+      margin: 0;
+      padding: 14px;
+      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 13px;
+      color: #263238;
+    }
+    h1 { font-size: 15px; margin: 0 0 12px; }
+    .row { margin-bottom: 10px; }
+    label { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; cursor: pointer; }
+    select {
+      width: 100%;
+      padding: 5px;
+      border: 1px solid #cfd8dc;
+      border-radius: 5px;
+    }
+    .tiers { padding: 8px 10px; background: #f5f7f8; border-radius: 6px; }
+    .tiers .title { font-weight: 600; margin-bottom: 6px; }
+    .swatch {
+      display: inline-block; width: 12px; height: 12px; border-radius: 2px;
+    }
+    .s1 { background: rgba(129,199,132,.6); }
+    .s2 { background: rgba(255,213,79,.8); }
+    .s3 { background: rgba(255,138,101,.7); }
+    .s4 { background: rgba(186,104,200,.6); }
+    button {
+      width: 100%;
+      padding: 9px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    #btnTranslate { background: #1976d2; color: #fff; margin-bottom: 8px; }
+    #btnTranslate:hover { background: #1565c0; }
+    #btnRead { background: #6a3fb5; color: #fff; margin-bottom: 8px; }
+    #btnRead:hover { background: #563093; }
+    #btnPractice { background: #2e7d32; color: #fff; margin-bottom: 8px; }
+    #btnPractice:hover { background: #1b5e20; }
+    #btnReset { background: #eceff1; color: #37474f; }
+    #btnReset:hover { background: #cfd8dc; }
+    #status { margin-top: 8px; color: #78909c; min-height: 16px; text-align: center; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #22262b; color: #d7dde3; }
+      .tiers, details.row, pre { background: #2e343a !important; }
+      select, input[type="password"], input:not([type]) {
+        background: #262b31; color: #cfd8dc; border-color: #3d454d !important;
+      }
+      #btnReset, #btnPreview, #btnLlmTest, #btnDiag {
+        background: #37404a !important; color: #cfd8dc !important;
+      }
+      #masterRow { background: #1d3324 !important; }
+      #diagOut { color: #b0bec5; }
+    }
+  </style>
+</head>
+<body>
+  <h1>双语对照翻译</h1>
+
+  <label style="display:flex;align-items:center;gap:8px;background:#e8f5e9;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-weight:600;cursor:pointer;" id="masterRow">
+    <input type="checkbox" id="extEnabled" checked style="width:16px;height:16px;" />
+    <span id="masterLabel">已启用</span>
+    <span style="font-weight:400;color:#78909c;font-size:11px;margin-left:auto;">关闭可省内存</span>
+  </label>
+
+  <div class="row">
+    <label style="font-weight:600; margin-bottom:4px;">目标语言</label>
+    <select id="targetLang">
+      <option value="zh-CN">简体中文</option>
+      <option value="zh-TW">繁體中文</option>
+      <option value="en">English</option>
+      <option value="ja">日本語</option>
+      <option value="ko">한국어</option>
+      <option value="fr">Français</option>
+      <option value="de">Deutsch</option>
+      <option value="es">Español</option>
+    </select>
+  </div>
+
+  <div class="row">
+    <label style="font-weight:600; margin-bottom:4px;">朗读声音</label>
+    <select id="ttsVoice">
+      <optgroup label="稳定(推荐)">
+        <option value="g:en-US">Google 美音(稳定,推荐)</option>
+        <option value="g:en-GB">Google 英音(稳定)</option>
+      </optgroup>
+      <optgroup label="神经语音(更自然,需网络支持;失败自动回退上面)">
+        <option value="en-US-AriaNeural">Aria(女 · 自然生动)</option>
+        <option value="en-US-AvaMultilingualNeural">Ava(女 · 最自然)</option>
+        <option value="en-US-AndrewMultilingualNeural">Andrew(男 · 最自然)</option>
+        <option value="en-US-GuyNeural">Guy(男 · 新闻感)</option>
+        <option value="en-GB-SoniaNeural">Sonia(英音 · 女)</option>
+        <option value="en-GB-RyanNeural">Ryan(英音 · 男)</option>
+      </optgroup>
+      <option value="local">本地浏览器语音(离线)</option>
+    </select>
+    <button id="btnPreview" style="margin-top:6px;background:#eceff1;color:#37474f;padding:6px;font-size:13px;">▶ 试听当前声音</button>
+  </div>
+
+  <div class="row">
+    <label><input type="checkbox" id="subtitleOn" checked /> 朗读实时字幕(显示当前发音的词)</label>
+  </div>
+
+  <div class="row">
+    <label><input type="checkbox" id="bilingual" checked /> 显示双语对照译文</label>
+    <select id="displayMode" title="学习模式:遮罩和智能模式能提升学习效果">
+      <option value="always">直接显示译文</option>
+      <option value="hover">遮罩模式:悬停才显示(先读原文)</option>
+      <option value="smart">智能模式:只翻译含高阶词的句子(i+1)</option>
+    </select>
+  </div>
+
+  <div class="row tiers">
+    <div class="title">词汇难度高亮</div>
+    <label><input type="checkbox" id="autoHighlight" checked /> 自动标亮生词(无需翻译,悬浮即译)</label>
+    <label><input type="checkbox" id="awl" checked /> <span class="swatch" style="background:rgba(63,140,255,.55)"></span> 🎓 学术/雅思词层(AWL 570 词族)</label>
+    <label><input type="checkbox" id="t1" /> <span class="swatch s1"></span> 基础词汇(前 1500 高频)</label>
+    <label><input type="checkbox" id="t2" checked /> <span class="swatch s2"></span> 进阶词汇(1500–4000)</label>
+    <label><input type="checkbox" id="t3" checked /> <span class="swatch s3"></span> 高阶词汇(4000–10000)</label>
+    <label><input type="checkbox" id="t4" checked /> <span class="swatch s4"></span> 生僻词汇(超出 1 万)</label>
+  </div>
+
+  <div class="row" style="display:flex;gap:8px;">
+    <button id="presetIntensive" style="background:#1565c0;color:#fff;font-size:13px;padding:7px;" title="全难度高亮+学术层+直接显示译文">📖 精读</button>
+    <button id="presetExtensive" style="background:#6d4c41;color:#fff;font-size:13px;padding:7px;" title="只高亮生僻词+智能翻译(i+1),少打扰练速度">🏃 泛读</button>
+    <button id="btnWpm" style="background:#455a64;color:#fff;font-size:13px;padding:7px;" title="点开始→读完点结束,记录 WPM 趋势">⏱ 测速</button>
+  </div>
+
+  <button id="btnTranslate">翻译当前页面</button>
+  <button id="btnRead">🔊 一键朗读整页</button>
+  <button id="btnStop" style="background:#d32f2f;color:#fff;margin-bottom:8px;">⏹ 一键停止(朗读/翻译)</button>
+  <button id="btnPractice">🎤 口语 · 听力练习</button>
+  <button id="btnPdf" style="background:#00695c;color:#fff;margin-bottom:8px;">📄 PDF 论文阅读</button>
+  <button id="btnReset">还原页面</button>
+  <details class="row" style="background:#f5f7f8;border-radius:6px;padding:8px 10px;margin-top:8px;">
+    <summary style="cursor:pointer;font-weight:600;">🤖 AI 增强(可选,自备 Key)</summary>
+    <div style="margin-top:8px;">
+      <select id="llmProvider">
+        <option value="deepseek">DeepSeek(推荐,约 ¥0.5/月)</option>
+        <option value="zhipu">智谱 GLM-4-Flash(免费档)</option>
+        <option value="custom">自定义(OpenAI 兼容)</option>
+      </select>
+      <input id="llmKey" type="password" placeholder="API Key(仅存本机)" style="width:100%;margin-top:6px;padding:5px;border:1px solid #cfd8dc;border-radius:5px;font-size:12px;" />
+      <input id="llmBase" placeholder="Base URL(选自定义时填)" style="width:100%;margin-top:6px;padding:5px;border:1px solid #cfd8dc;border-radius:5px;font-size:12px;" />
+      <input id="llmModel" placeholder="模型名(选自定义时填)" style="width:100%;margin-top:6px;padding:5px;border:1px solid #cfd8dc;border-radius:5px;font-size:12px;" />
+      <button id="btnLlmTest" style="margin-top:6px;background:#eceff1;color:#37474f;padding:6px;font-size:13px;">测试连接</button>
+      <div style="font-size:11px;color:#90a4ae;margin-top:5px;line-height:1.5;">启用后:划词浮层多出「AI 解析」(语法拆解+翻译),回译练习可「AI 点评」。Key 申请:platform.deepseek.com 或 bigmodel.cn</div>
+    </div>
+  </details>
+
+  <button id="btnDiag" style="background:#eceff1;color:#37474f;margin-top:8px;">🩺 诊断当前页面</button>
+  <div id="status"></div>
+  <pre id="diagOut" style="display:none;white-space:pre-wrap;background:#f5f7f8;border-radius:6px;padding:8px;font-size:11px;max-height:180px;overflow:auto;"></pre>
+
+  <script src="popup.js"></script>
+</body>
+</html>

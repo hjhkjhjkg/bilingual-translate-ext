@@ -1,0 +1,78 @@
+{
+  "manifest_version": 3,
+  "name": "双语对照翻译 · 词汇分级",
+  "version": "1.0.0",
+  "description": "网页双语对照翻译 + 词汇分级高亮 + SRS 生词复习 + 整页朗读 + 雅思听说读练习中心,把读网页变成学英语",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "offscreen",
+    "declarativeNetRequest",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://translate.googleapis.com/*",
+    "https://translate.google.com/*",
+    "https://edge.microsoft.com/*",
+    "https://api-edge.cognitive.microsofttranslator.com/*",
+    "https://speech.platform.bing.com/*",
+    "wss://speech.platform.bing.com/*",
+    "https://api.deepseek.com/*",
+    "https://open.bigmodel.cn/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "双语对照翻译",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "commands": {
+    "translate-page": {
+      "suggested_key": {
+        "default": "Alt+T"
+      },
+      "description": "翻译当前页面"
+    },
+    "read-page": {
+      "suggested_key": {
+        "default": "Alt+R"
+      },
+      "description": "一键朗读整页"
+    },
+    "stop-all": {
+      "suggested_key": {
+        "default": "Alt+S"
+      },
+      "description": "一键停止(朗读/翻译)"
+    },
+    "open-practice": {
+      "suggested_key": {
+        "default": "Alt+P"
+      },
+      "description": "打开练习中心"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "vocab.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>PDF 论文阅读</title>
+  <link rel="stylesheet" href="content.css" />
+  <link rel="stylesheet" href="reader.css" />
+</head>
+<body>
+  <header class="rd-header">
+    <div class="rd-title-row">
+      <h1>📄 PDF 论文阅读</h1>
+      <button id="pickBtn" class="rd-pick">选择 PDF 文件</button>
+      <input type="file" id="fileInput" accept="application/pdf,.pdf" hidden />
+    </div>
+    <div id="rdStatus" class="rd-status">选择文件,或把 PDF 直接拖进本页(Zotero 里的附件也可以拖过来)</div>
+    <p class="rd-hint">
+      解析后生词自动标亮:悬浮看释义、点击收藏、Shift+点击标记已认识;
+      快捷键 Alt+T 双语翻译 · Alt+R 整页朗读,或用插件弹窗操作。
+    </p>
+  </header>
+
+  <main id="article" class="rd-article">
+    <div class="rd-empty">📚 等待载入 PDF…</div>
+  </main>
+
+  <script src="pdfjs/pdf.min.js"></script>
+  <script src="vocab.js"></script>
+  <script src="subtitle.js"></script>
+  <script src="content.js"></script>
+  <script src="reader.js"></script>
+</body>
+</html>
