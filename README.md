@@ -4,6 +4,9 @@
 
 > 面向**成人二语习得(SLA)**设计:间隔重复记词、主动回忆、可理解输入 i+1、影子跟读,把"读网页"变成"学语言"。
 
+[![爱发电](https://img.shields.io/badge/%E7%88%B1%E5%8F%91%E7%94%B5-%E8%AF%B7%E4%BD%9C%E8%80%85%E5%96%9D%E6%9D%AF%E5%92%96%E5%95%A1-946ce6)](https://afdian.com/a/YOUR_AFDIAN_ID)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 ## 成人学习法(核心)
 
 - **生词本 + 间隔重复(SRS)**:网页上点击任意高亮单词即可收藏(连同它的例句),练习中心「🔁 生词复习」用 SM-2 算法按遗忘曲线排期。复习卡采用**主动回忆**:先给中文释义 + 例句挖空,逼你回忆英文,再显示答案并按「忘记/模糊/记得/轻松」评分,下次复习时间随之调整(记得的词间隔按 1→3→8→20→50 天增长)
@@ -78,6 +81,17 @@
 - **网页朗读走离屏文档(chrome.offscreen)播放**:不受网站 CSP(如 GitHub 禁 data: 音频)和自动播放策略限制,任何站点都能出声;字幕逐词事件由后台转发回页面
 - **正文识别**:除标准文本标签外,还收集不含块级子元素的"叶子 div/section/article"(许多站点正文不用 `<p>`),并递归进入 open Shadow DOM;iframe 内正文也会处理(all_frames)。富文本编辑器(contenteditable)一律跳过,不污染用户内容
 - 口语跟读和雅思 Part 2 录音首次使用时,浏览器会请求麦克风权限(只需对插件页面授权一次);两者都依赖联网语音识别,静默几秒后浏览器会自动断开、插件会自动续接,连续失败 3 次才停止(会提示,不是功能坏了)
+
+## ☕ 支持这个项目
+
+这个插件完全免费、开源、无广告、数据全部保存在你自己的电脑上。
+
+如果它帮到了你的雅思备考或论文阅读,可以请作者喝杯咖啡:
+
+- **爱发电**:[afdian.com/a/YOUR_AFDIAN_ID](https://afdian.com/a/YOUR_AFDIAN_ID)
+- 或者给仓库点个 ⭐ Star——这对开源项目同样是真金白银的支持
+
+有问题或建议欢迎提 [Issue](https://github.com/hjhkjhjkg/bilingual-translate-ext/issues)。
 
 ## 文件结构
 

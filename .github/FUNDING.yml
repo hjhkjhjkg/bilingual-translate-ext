@@ -1,0 +1,5 @@
+# GitHub 仓库页会据此显示 "Sponsor" 按钮
+# github: 字段需要开通 GitHub Sponsors(要境外银行账户/Stripe,大陆个人一般走不通,先注释)
+# github: hjhkjhjkg
+custom:
+  - "https://afdian.com/a/YOUR_AFDIAN_ID"
